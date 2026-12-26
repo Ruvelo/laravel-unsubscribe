@@ -28,7 +28,16 @@ final class EnforceUnsubscribes
 {
     /**
      * Notifications being sent by mail right now, by notification id: the
-     * MessageSending event that follows only carries that id.
+     * MessageSending event that follows only carries that id. An entry goes
+     * when its message is sent, or when the notification is sent or fails.
+     */
+    private const MAX_PENDING = 100;
+
+    /**
+     * Static, so it must not grow in a long-running worker: if a channel
+     * never sends its message, nor fires Sent or Failed (another listener
+     * stopped it, or it threw), the oldest entries are dropped past
+     * MAX_PENDING.
      *
      * @var array<string, array{topic: string, recipient: Recipient}>
      */
@@ -57,7 +66,12 @@ final class EnforceUnsubscribes
         }
 
         if ($event->channel === 'mail' && is_string($event->notification->id)) {
+            unset(self::$pending[$event->notification->id]);
             self::$pending[$event->notification->id] = ['topic' => $topic, 'recipient' => $recipient];
+
+            if (count(self::$pending) > self::MAX_PENDING) {
+                self::$pending = array_slice(self::$pending, -self::MAX_PENDING, preserve_keys: true);
+            }
         }
 
         return null;
@@ -113,6 +127,14 @@ final class EnforceUnsubscribes
     }
 
     /**
+     * How many notifications are in flight. For tests.
+     */
+    public static function pending(): int
+    {
+        return count(self::$pending);
+    }
+
+    /**
      * The topic, and the notifiable when it's a notification.
      *
      * @param  array<array-key, mixed>  $data
@@ -123,7 +145,11 @@ final class EnforceUnsubscribes
         $id = $data['__laravel_notification_id'] ?? null;
 
         if (is_string($id) && isset(self::$pending[$id])) {
-            return [self::$pending[$id]['topic'], self::$pending[$id]['recipient']];
+            // One notification, one message: done with it.
+            ['topic' => $topic, 'recipient' => $recipient] = self::$pending[$id];
+            unset(self::$pending[$id]);
+
+            return [$topic, $recipient];
         }
 
         $topic = $data[Unsubscribe::TOPIC_DATA_KEY] ?? null;

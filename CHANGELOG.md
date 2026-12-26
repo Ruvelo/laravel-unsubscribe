@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
+### Fixed
+
+- The mail listener kept every notification it saw in a static list until the notification was sent or failed. A channel stopped by another listener, or one that threw, never removed its entry, so a long-running queue worker could grow without bound. An entry now also goes as soon as its message is handled, and the list never holds more than 100.
+
+### Added
+
+- CI runs the suite on MySQL 8.4, MariaDB 11 and PostgreSQL 17 as well as SQLite.
+
 ## [1.0.0] - 2026-12-04
 
 First release.
@@ -24,5 +34,6 @@ First release.
 - The PHP API (`Unsubscribe::isUnsubscribed()`, `unsubscribe()`, `resubscribe()`, `update()`, `preferences()`, `url()`, `preferencesUrl()`, `headers()`, …), `UnknownTopic`, `RequiredTopic` and `InvalidTopic` exceptions, and `Suppression::factory()` for tests in host apps.
 - Laravel Boost guidelines in `resources/boost/guidelines/core.blade.php`.
 
-[Unreleased]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Ruvelo/laravel-unsubscribe/releases/tag/v1.0.0
