@@ -60,6 +60,27 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Your layout
+    |--------------------------------------------------------------------------
+    |
+    | The pages inside your own layout, under your header and in your colours
+    | (the --ruvelo-* CSS variables, see the README). Name the layout and the
+    | section it prints pages in; the styles go in `head_section` if you name
+    | one, else at the top of the page. The RUVELO_* settings are shared by
+    | every Ruvelo package with pages. Unset, the pages stand on their own.
+    | A layout that fails to render falls back to the pages' own, so the
+    | links always work.
+    |
+    */
+
+    'layout' => [
+        'view' => env('UNSUBSCRIBE_LAYOUT', env('RUVELO_LAYOUT')),
+        'section' => env('UNSUBSCRIBE_SECTION', env('RUVELO_SECTION', 'content')),
+        'head_section' => env('UNSUBSCRIBE_HEAD_SECTION', env('RUVELO_HEAD_SECTION')),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Headers
     |--------------------------------------------------------------------------
     |

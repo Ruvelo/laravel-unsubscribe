@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The pages can sit inside your own layout, in your colours, with no views to publish: `UNSUBSCRIBE_LAYOUT` and `UNSUBSCRIBE_SECTION` (or the shared `RUVELO_LAYOUT` and `RUVELO_SECTION`) name your layout and its section, and the `--ruvelo-*` CSS variables carry your colours, font and radius. A layout that fails to render falls back to the pages' own, so an unsubscribe link always works. Without them nothing changes.
+- The inline `<style>` carries your CSP nonce (`Vite::useCspNonce()`).
+
+### Changed
+
+- The pages' `<body>` class is `ruvelo-unsubscribe` (was `unsub-page`). Every other class already starts with `unsub-`. Views you published keep working: they carry their own copy of the styles.
+
 ## [1.0.1] - 2026-12-26
 
 ### Fixed

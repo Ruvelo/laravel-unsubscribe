@@ -331,11 +331,43 @@ $this->post(Unsubscribe::url($user, 'product'))->assertOk();
 
 ## Making it look like your app
 
-The pages use the Ruvelo house style through CSS variables (`--unsub-accent`, `--unsub-bg`, …), follow the system's light or dark mode, and show your `APP_NAME`. Publish the views to change them, and the translations to reword them or add a language:
+Two lines in `.env` put the pages inside your own layout, under your header and above your footer:
 
 ```
-php artisan vendor:publish --tag=unsubscribe-views
+UNSUBSCRIBE_LAYOUT=layouts.app
+UNSUBSCRIBE_SECTION=content
+```
+
+`UNSUBSCRIBE_LAYOUT` is your Blade layout and `UNSUBSCRIBE_SECTION` the section it prints the page in (`content` by default). The styles are printed at the top of the page; set `UNSUBSCRIBE_HEAD_SECTION=head` to put them in your layout's `<head>` section instead. Page titles go in your layout's `title` section.
+
+The pages run without a session (the links are signed, and one-click unsubscribe must work without cookies), so your layout sees nobody logged in. An unsubscribe link must always work: if your layout fails to render, for that or any other reason, the page is shown on its own instead, and the failure is reported.
+
+Then give them your colours, once, in your own CSS:
+
+```css
+:root {
+    --ruvelo-bg: var(--your-background);
+    --ruvelo-ink: var(--your-text);
+    --ruvelo-line: var(--your-borders);
+    --ruvelo-muted: var(--your-secondary-text);
+    --ruvelo-accent: var(--your-brand);
+    --ruvelo-on-accent: #fff;            /* text on the accent */
+    --ruvelo-font: var(--your-font);
+    --ruvelo-radius: 10px;
+}
+```
+
+Point them at your own variables and the pages follow your dark mode, whatever switches it. Every one is optional; the rest of the shades are worked out from them. The pages don't change the rest of yours: their rules only apply inside `.ruvelo-unsubscribe` and carry no extra weight, so any rule of yours wins.
+
+These settings are shared by every Ruvelo package with pages: `RUVELO_LAYOUT`, `RUVELO_SECTION` and `RUVELO_HEAD_SECTION` work for all of them, and the `UNSUBSCRIBE_*` ones override them here alone. Nothing is copied into your app, so updates keep working.
+
+Without `UNSUBSCRIBE_LAYOUT` the pages stand on their own in the Ruvelo house style, light or dark with the system, with your `APP_NAME` at the top. The inline `<style>` carries your [CSP nonce](https://laravel.com/docs/vite#content-security-policy-csp-nonce) when you set one with `Vite::useCspNonce()`.
+
+To reword the pages or add a language, publish the translations. To change the pages beyond the above, publish the views and edit them in `resources/views/vendor/unsubscribe`; you then keep them up to date yourself.
+
+```
 php artisan vendor:publish --tag=unsubscribe-lang
+php artisan vendor:publish --tag=unsubscribe-views
 ```
 
 ## Using an AI coding agent?
@@ -369,6 +401,7 @@ php artisan vendor:publish --tag=unsubscribe-config
 | `path` | `unsubscribe` (`UNSUBSCRIBE_PATH`) | URL prefix of the pages |
 | `domain` | `null` | Serve them on their own (sub)domain |
 | `middleware` | `[]` | Added to the pages; keep `web` and `auth` out |
+| `layout` | `null` (`UNSUBSCRIBE_LAYOUT`, `UNSUBSCRIBE_SECTION`, `UNSUBSCRIBE_HEAD_SECTION`, or the shared `RUVELO_*`) | The pages [in your app's layout](#making-it-look-like-your-app) |
 | `mailto` | `null` (`UNSUBSCRIBE_MAILTO`) | An address for a `mailto:` link in the header |
 | `force_https` | `true`, except `APP_ENV=local` (`UNSUBSCRIBE_FORCE_HTTPS`) | Make links https even if the app's URL says http |
 | `channels` | `['mail']` | Notification channels an unsubscribe applies to |
