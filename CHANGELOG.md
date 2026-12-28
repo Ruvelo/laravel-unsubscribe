@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Added
 
 - The pages can sit inside your own layout, in your colours, with no views to publish: `UNSUBSCRIBE_LAYOUT` and `UNSUBSCRIBE_SECTION` (or the shared `RUVELO_LAYOUT` and `RUVELO_SECTION`) name your layout and its section, and the `--ruvelo-*` CSS variables carry your colours, font and radius. A layout that fails to render falls back to the pages' own, so an unsubscribe link always works. Without them nothing changes.
@@ -43,6 +45,7 @@ First release.
 - The PHP API (`Unsubscribe::isUnsubscribed()`, `unsubscribe()`, `resubscribe()`, `update()`, `preferences()`, `url()`, `preferencesUrl()`, `headers()`, …), `UnknownTopic`, `RequiredTopic` and `InvalidTopic` exceptions, and `Suppression::factory()` for tests in host apps.
 - Laravel Boost guidelines in `resources/boost/guidelines/core.blade.php`.
 
-[Unreleased]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Ruvelo/laravel-unsubscribe/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Ruvelo/laravel-unsubscribe/releases/tag/v1.0.0
