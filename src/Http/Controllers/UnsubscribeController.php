@@ -22,7 +22,7 @@ final class UnsubscribeController extends Controller
     {
         $this->recipient($recipient);
 
-        return response()->view('unsubscribe::confirm', [
+        return $this->view('unsubscribe::confirm', [
             'topic' => $this->topic($topic),
             'action' => $this->action($request),
         ]);
@@ -36,7 +36,7 @@ final class UnsubscribeController extends Controller
 
         Unsubscribe::unsubscribe($who, $definition->key ?? Unsubscribe::ALL, $source);
 
-        return response()->view('unsubscribe::done', [
+        return $this->view('unsubscribe::done', [
             'topic' => $definition,
             'preferencesUrl' => Unsubscribe::preferencesUrl($who),
         ]);

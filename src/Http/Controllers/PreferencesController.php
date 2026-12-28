@@ -58,7 +58,7 @@ final class PreferencesController extends Controller
 
     private function page(Request $request, Recipient $who, mixed $status = null): Response
     {
-        return response()->view('unsubscribe::preferences', [
+        return $this->view('unsubscribe::preferences', [
             'topics' => Unsubscribe::allTopics(),
             'subscribed' => Unsubscribe::preferences($who),
             // Only the package's own "all": the app's global switch is the
